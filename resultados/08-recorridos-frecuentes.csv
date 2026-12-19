@@ -1,0 +1,11 @@
+﻿recorrido,casos,pct_casos,promedio_dias_hasta_pago,total_recorridos_distintos
+Create Purchase Order Item > Vendor creates invoice > Record Goods Receipt > Record Invoice Receipt > Clear Invoice,47959,21.7,70.7,7689
+Create Purchase Order Item > Record Goods Receipt > Vendor creates invoice > Record Invoice Receipt > Clear Invoice,29410,13.3,84.5,7689
+Create Purchase Order Item > Vendor creates invoice > Record Goods Receipt > Record Invoice Receipt > Remove Payment Block > Clear Invoice,10854,4.9,91.5,7689
+Create Purchase Order Item > Receive Order Confirmation > Record Goods Receipt > Vendor creates invoice > Record Invoice Receipt > Clear Invoice,9694,4.4,93.3,7689
+Create Purchase Order Item > Vendor creates invoice > Record Invoice Receipt > Record Goods Receipt > Remove Payment Block > Clear Invoice,8835,4.0,77.6,7689
+Create Purchase Requisition Item > Create Purchase Order Item > Vendor creates invoice > Record Goods Receipt > Record Invoice Receipt > Clear Invoice,8673,3.9,59.9,7689
+Create Purchase Order Item > Record Goods Receipt > Vendor creates invoice > Record Invoice Receipt > Remove Payment Block > Clear Invoice,7694,3.5,102.2,7689
+Create Purchase Order Item > Delete Purchase Order Item,4804,2.2,,7689
+Create Purchase Order Item > Receive Order Confirmation > Vendor creates invoice > Record Goods Receipt > Record Invoice Receipt > Clear Invoice,4222,1.9,76.4,7689
+Create Purchase Requisition Item > Create Purchase Order Item > Vendor creates invoice > Record Goods Receipt > Record Invoice Receipt,4155,1.9,,7689

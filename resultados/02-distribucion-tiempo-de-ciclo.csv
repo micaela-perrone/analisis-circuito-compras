@@ -1,0 +1,4 @@
+﻿tipo_circuito,casos_pagados,pagos_antes_de_crear,p25_dias,mediana_dias,p75_dias,p90_dias,promedio_dias
+"3-way match, invoice before GR",173636,0,55.3,77.3,106.2,128.0,81.4
+"3-way match, invoice after GR",9656,0,57.3,79.6,104.6,128.7,89.1
+2-way match,253,0,6.0,7.3,22.2,47.3,22.9

@@ -1,0 +1,3 @@
+﻿escenario,casos,casos_beneficiados,dias_ahorrados_total,mediana_dias,p90_dias,promedio_dias
+1. Actual,173636,0,0.0,77.3,128.0,81.4
+2. Desbloqueo en 5 días o menos,173636,32818,1444748.0,69.1,121.8,73.1

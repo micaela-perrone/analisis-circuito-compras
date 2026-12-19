@@ -1,0 +1,4 @@
+﻿tramo,casos,casos_negativos,pct_negativos,mediana_dias,p90_dias,promedio_dias
+1. Registro de factura a desbloqueo,48319,0,0.0,6.0,62.0,20.0
+2. Recepción a desbloqueo,48319,342,0.7,19.3,88.1,33.5
+3. Desbloqueo a pago,48319,1138,2.4,28.9,93.1,36.9

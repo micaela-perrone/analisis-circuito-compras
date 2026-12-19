@@ -1,0 +1,7 @@
+﻿tipo_circuito,etapa,casos,mediana_dias,p90_dias,promedio_dias
+"3-way match, invoice after GR",1. Creación a recepción,9654,7.3,33.9,13.7
+"3-way match, invoice after GR",2. Factura del proveedor a registro,9654,23.6,66.5,30.6
+"3-way match, invoice after GR",3. Registro de factura a pago,9654,29.4,79.8,44.2
+"3-way match, invoice before GR",1. Creación a recepción,173064,8.9,30.2,14.4
+"3-way match, invoice before GR",2. Factura del proveedor a registro,173064,8.7,44.4,17.8
+"3-way match, invoice before GR",3. Registro de factura a pago,173064,43.5,99.1,50.3

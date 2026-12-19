@@ -1,0 +1,10 @@
+# Entorno virtual de Python
+.venv/
+
+# Datos pesados: no se suben a GitHub (se descargan de la fuente original)
+data/*.csv
+data/*.db
+data/*.xes
+
+# Archivos temporales de Python
+__pycache__/
