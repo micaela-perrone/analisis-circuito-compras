@@ -1,67 +1,113 @@
-# Circuito de Compras: dónde se demora el pago
+# Circuito de Compras: Cuellos de Botella y Reprocesos
 
-Análisis de procesos (minería de procesos) sobre el registro real del sistema de compras de una empresa multinacional: de la orden de compra al pago. Identifico dónde se acumula la demora, qué desvíos la explican y cuánto se ganaría corrigiendo el principal.
+**El cuello de botella se ubica en la liberación del pago.** Análisis del circuito real de compras de una empresa multinacional, desde la orden de compra hasta el pago de la factura, con Python, SQL y un panel interactivo.
 
-**Panel interactivo:** https://circuito-de-compras-micaela-perrone.streamlit.app/
+🔗 **Panel interactivo:** https://circuito-de-compras-micaela-perrone.streamlit.app/
+
+![Resumen del panel](docs/capturas/01-resumen.png)
 
 ## Pregunta de decisión
 
-¿Qué desvíos del circuito estándar generan más demora y retrabajo, y cuánto se ganaría eliminando el principal?
+¿Qué desvío del circuito estándar genera más demora, y cuánto se ganaría corrigiéndolo?
 
-## Hallazgos principales
-
-- **Del pedido al pago pasan 77,3 días** (mediana) en el circuito principal; 1 de cada 10 ítems supera los 128 días.
-- **Solo el 35% de los ítems sigue el circuito estándar.** Hay 7.689 recorridos distintos para un mismo proceso.
-- **El cuello de botella se ubica en la liberación del pago:** en el 27,9% de los ítems el pago queda bloqueado y se libera, en la mediana, 19,3 días después de recibir la mercadería.
-- **El control funciona, la liberación es lenta:** en el 99,3% de los casos el pago se libera después de la recepción, como corresponde.
-- **El bloqueo es el desvío que más demora suma** (679 mil días): no es el que más atrasa a cada ítem, pero es el más frecuente.
-- **Escenario:** liberar el pago dentro de los 5 días de recibida la mercadería acortaría el circuito 8,2 días en la mediana (−10,6%) y adelantaría 32.818 ítems.
-- **Alertas de control:** 342 pagos liberados antes de recibir la mercadería y 1.138 pagos anteriores al primer desbloqueo.
-
-## Datos
+## Ficha de datos
 
 | | |
 |---|---|
-| Fuente | BPI Challenge 2019, registro de eventos publicado para investigación |
-| Empresa | Multinacional del rubro pinturas y recubrimientos (anonimizada) |
-| País | Países Bajos |
-| Tipo de datos | Reales, anonimizados |
-| Volumen | 1.595.923 pasos de 251.734 ítems de órdenes de compra |
-| Alcance analizado | 251.270 ítems creados en 2018 (99,8% de los casos) |
+| **Fuente** | BPI Challenge 2019, registro de eventos publicado para investigación en 4TU.ResearchData |
+| **Empresa** | Multinacional del rubro pinturas y recubrimientos (anonimizada) |
+| **País** | Países Bajos |
+| **Tipo de datos** | Reales, anonimizados |
+| **Volumen** | 1.595.923 pasos de 251.734 ítems de órdenes de compra |
+| **Alcance** | Ítems creados en 2018, con pasos hasta comienzos de 2019 |
 
-## Cómo está armado
+## Síntesis del caso
 
-1. **Python (pandas):** exploración, control de calidad y limpieza del registro (fechas imposibles e ítems incompletos).
-2. **SQLite:** base de datos con 1,59 millones de pasos limpios.
-3. **SQL:** tiempos por etapa, distribución con funciones de ventana (`PERCENT_RANK`), impacto de cada desvío (CTE y `JOIN` de una tabla consigo misma), recorridos frecuentes y escenario de mejora.
-4. **Streamlit y Plotly:** panel interactivo de siete páginas, con filtros, simulador del plazo de liberación y gráficos interactivos.
+- **Problema:** en el circuito principal (factura antes de la recepción, con verificación de tres vías), un ítem tarda una mediana de 77,3 días desde la orden hasta el pago, y 1 de cada 10 supera los 128 días. Solo el 35% de los ítems sigue el recorrido estándar: hay 7.689 recorridos distintos para un mismo proceso.
+- **Hallazgo:** el desvío que más demora suma es el bloqueo de pago. Afecta al 27,9% de los ítems pagados y les agrega una mediana de 14 días, 679 mil días en total. El bloqueo cumple su función de control, pero una vez recibida la mercadería el pago tarda una mediana de 19,3 días en liberarse, y 1 de cada 10 ítems espera más de 88 días.
+- **Recomendación:** fijar un plazo máximo de 5 días para liberar el pago después de registrada la recepción, con un indicador semanal de los ítems que superan ese plazo.
+- **Impacto estimado:** con ese plazo, la mediana del circuito bajaría de 77,3 a 69,1 días (−8,2 días, −10,6%). Se beneficiarían 32.818 ítems, con 1,44 millones de días de espera menos. Se calculó sobre los datos históricos, con el supuesto de que el tiempo entre la liberación y el pago no cambia. Es una estimación: la recomendación no se implementó en la operación.
+
+## Casos para revisar en Cuentas a Pagar
+
+- 342 pagos liberados antes de recibir la mercadería.
+- 1.138 pagos registrados antes del primer desbloqueo.
+- Cerca de 7.800 ítems creados entre enero y septiembre que siguen sin cerrar.
+- 4.804 ítems creados y borrados sin ningún otro paso.
+
+## El panel
+
+El panel tiene siete páginas. En el Resumen, cada tarjeta lleva a la página con el detalle.
+
+### Tiempos por etapa
+Mediana y percentil 90 de cada tramo del circuito, con selector del tipo de circuito.
+
+![Tiempos por etapa](docs/capturas/02-tiempos-por-etapa.png)
+
+### Desvíos
+Matriz de prioridad: frecuencia de cada desvío frente a los días extra que suma por ítem.
+
+![Desvíos](docs/capturas/03-desvios.png)
+
+### Bloqueo de pago
+Distribución de la espera entre la recepción y la liberación del pago, con un control para elegir el plazo razonable.
+
+![Bloqueo de pago](docs/capturas/04-bloqueo-de-pago.png)
+
+### Recorridos
+Los 10 recorridos más frecuentes y el detalle paso a paso de cada uno.
+
+![Recorridos](docs/capturas/05-recorridos.png)
+
+### Escenario
+Simulador: cuánto se acortaría el circuito según el plazo máximo para liberar el pago.
+
+![Escenario](docs/capturas/06-escenario.png)
+
+### Calidad del dato
+Ficha de datos, controles realizados y registros excluidos.
+
+![Calidad del dato](docs/capturas/07-calidad-del-dato.png)
+
+## Cómo se hizo
+
+1. **Exploración** del archivo original (`src/01-explorar.py`).
+2. **Control de calidad** de fechas, actividades y tipos de circuito (`src/02-calidad.py` y `src/03-fechas-por-caso.py`).
+3. **Limpieza y carga en SQLite** (`src/04-cargar-base.py`). Se excluyeron 82 ítems con fechas imposibles y 382 creados en 2019, incompletos al cierre del registro. Quedaron 251.270 ítems, el 99,8% del total.
+4. **Nueve consultas SQL** (`sql/`), ejecutadas con `src/05-consultar.py`. Los resultados se guardan en `resultados/`. Técnicas usadas: CTE, funciones de ventana para mediana y percentiles, self-join, UNION ALL y GROUP_CONCAT para reconstruir los recorridos.
+5. **Panel interactivo** en Streamlit y Plotly (`panel/`), publicado en Streamlit Community Cloud.
+
+## Herramientas
+
+Python (pandas) · SQL (SQLite) · Streamlit · Plotly · Git y GitHub
+
+## Limitaciones
+
+- La comparación de desvíos muestra una asociación, no una causa única: un mismo ítem puede tener varios desvíos.
+- El escenario es una estimación sobre datos históricos.
+- Los ítems sin pago creados a fin de año siguen en curso por el corte del registro; no son necesariamente demoras.
+- Los tramos del circuito no se suman entre sí: la factura puede llegar antes que la mercadería y los tramos se superponen.
 
 ## Estructura del repositorio
 
+- `data/`: resúmenes de la exploración y del control de calidad. Los datos originales no se suben por su tamaño.
+- `sql/`: consultas SQL.
+- `src/`: scripts de Python.
+- `resultados/`: resultados de las consultas en CSV.
+- `panel/`: código del panel interactivo.
+- `docs/capturas/`: capturas del panel.
+
+## Cómo ver el panel en la computadora
+
+Requiere Python 3. Desde la carpeta del proyecto:
+
 ```
-src/          scripts de Python: exploración, calidad, limpieza y carga de la base
-sql/          consultas SQL del análisis (01 a 09)
-resultados/   resultados de cada consulta, en CSV (los lee el panel)
-panel/        código del panel interactivo (Streamlit)
-data/         salidas de control de la limpieza (los datos crudos no se suben)
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run panel/app.py
 ```
 
-## Cómo correrlo
+---
 
-1. Descargar el registro del BPI Challenge 2019 en formato CSV y guardarlo como `data/BPI_Challenge_2019.csv`.
-2. Instalar las librerías: `pip install -r requirements.txt`
-3. Crear la base: `python src/04-cargar-base.py`
-4. Correr las consultas: `python src/05-consultar.py sql/01-tiempo-de-ciclo.sql` (y así con cada archivo de `sql/`)
-5. Abrir el panel: `streamlit run panel/app.py`
-
-## Límites del análisis
-
-- Los días extra de cada desvío muestran una asociación, no una causa única: un ítem puede tener varios desvíos.
-- El tramo del pago incluye el plazo pactado con el proveedor, que no es una demora.
-- La fecha de la factura del proveedor es la del documento, no la de su carga en el sistema.
-- El escenario es una estimación sobre datos históricos: la recomendación no se implementó.
-
-## Autora
-
-Micaela Perrone · Data & BI Analyst
-[Portfolio](https://micaela-perrone.notion.site/MICAELA-A-PERRONE-PORTFOLIO-DE-DATA-ANALYTICS-BUSINESS-INTELLIGENCE-421fc29b39fb805db296d399d22f8817) · [GitHub](https://github.com/micaela-perrone)
+**Autora:** Micaela Perrone
