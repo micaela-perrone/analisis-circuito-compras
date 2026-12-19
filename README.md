@@ -2,7 +2,7 @@
 
 Análisis de procesos (minería de procesos) sobre el registro real del sistema de compras de una empresa multinacional: de la orden de compra al pago. Identifico dónde se acumula la demora, qué desvíos la explican y cuánto se ganaría corrigiendo el principal.
 
-**Panel interactivo:** [enlace pendiente de publicación]
+**Panel interactivo:** https://circuito-de-compras-micaela-perrone.streamlit.app/
 
 ## Pregunta de decisión
 
