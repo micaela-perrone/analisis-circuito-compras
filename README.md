@@ -4,6 +4,8 @@
 
 🔗 **Panel interactivo:** https://circuito-de-compras-micaela-perrone.streamlit.app/
 
+📄 **Resumen ejecutivo:** [resumen-ejecutivo-circuito-compras.pdf](docs/resumen-ejecutivo-circuito-compras.pdf)
+
 ![Resumen del panel](docs/capturas/01-resumen.png)
 
 ## Pregunta de decisión
@@ -95,6 +97,7 @@ Python (pandas) · SQL (SQLite) · Streamlit · Plotly · Git y GitHub
 - `src/`: scripts de Python.
 - `resultados/`: resultados de las consultas en CSV.
 - `panel/`: código del panel interactivo.
+- `docs/`: resumen ejecutivo del caso en PDF.
 - `docs/capturas/`: capturas del panel.
 
 ## Cómo ver el panel en la computadora
