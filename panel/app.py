@@ -3,7 +3,7 @@
 
 import streamlit as st
 import estilo
-import paginas
+import secciones
 
 # Configuración general: título de la pestaña y ancho completo
 st.set_page_config(page_title="Circuito de Compras", page_icon="🛒", layout="wide")
@@ -11,16 +11,8 @@ st.set_page_config(page_title="Circuito de Compras", page_icon="🛒", layout="w
 # Colores de la paleta para todas las páginas
 st.markdown(estilo.CSS, unsafe_allow_html=True)
 
-# Menú lateral: cada opción es una página
-menu = st.navigation([
-    st.Page("inicio.py", title="Resumen", icon=":material/dashboard:", default=True),
-    st.Page(paginas.tiempos, title="Tiempos por etapa", icon=":material/timer:"),
-    st.Page(paginas.desvios, title="Desvíos", icon=":material/call_split:"),
-    st.Page(paginas.bloqueo, title="Bloqueo de pago", icon=":material/lock:"),
-    st.Page(paginas.recorridos, title="Recorridos", icon=":material/route:"),
-    st.Page(paginas.escenario, title="Escenario", icon=":material/trending_down:"),
-    st.Page(paginas.calidad, title="Calidad del dato", icon=":material/database:"),
-])
+# Menú lateral: las páginas están definidas en secciones.py
+menu = st.navigation(secciones.TODAS)
 
 # Debajo del menú, el nombre del proyecto
 with st.sidebar:
